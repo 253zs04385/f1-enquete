@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  div.card
+    h2= enquete.title
+    if voted
+      p このアンケートにはすでに回答済みです。
+      a(href=`/enquetes/${id}/results`) ランキングを見る
+    else
+      form(method="post" action=`/enquetes/${id}`)
+        each item, i in enquete.items
+          label
+            input(type="radio" name="choice" value=i required)
+            |  #{item}
+        button(type="submit") 投票する
+  a(href="/") トップへ戻る

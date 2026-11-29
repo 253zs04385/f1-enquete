@@ -1,0 +1,17 @@
+{
+  "name": "f1-enquete",
+  "version": "1.0.0",
+  "description": "F1 推しチーム・推しドライバーアンケート",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cookies": "0.9.1",
+    "pug": "3.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

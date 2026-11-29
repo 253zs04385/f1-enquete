@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  p.lead 推しのチームとドライバーを1人ずつ選んで投票してください。投票後にランキングが表示されます。
+  if voted
+    div.alert.alert-secondary
+      | すでに投票済みです。
+      a.alert-link.ms-1(href="/results") ランキングを見る
+  else
+    form(method="post" action="/vote")
+      div.card.my-3
+        div.card-body
+          h5.card-title 推しのチーム
+          each team, i in teams
+            div.form-check
+              input.form-check-input(type="radio" name="team" id=`team-${i}` value=i required)
+              label.form-check-label(for=`team-${i}`)
+                span.team-mark(style=`background: ${team.color}`)
+                | #{team.name}
+      div.card.my-3
+        div.card-body
+          h5.card-title 推しのドライバー
+          each driver, i in drivers
+            div.form-check
+              input.form-check-input(type="radio" name="driver" id=`driver-${i}` value=i required)
+              label.form-check-label(for=`driver-${i}`)
+                span.car-number(style=`background: ${driver.color}`) #{driver.number}
+                | #{driver.name}
+                small.text-body-secondary.ms-2 #{driver.team}
+      button.btn.btn-danger(type="submit")
+        i.bi-send.me-1
+        | 投票してランキングを見る
+  p.text-body-secondary.small.mt-3 ※ チーム名・ドライバー・カーナンバーは2026年シーズン開幕時点のものです。

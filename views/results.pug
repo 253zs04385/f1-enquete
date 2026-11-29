@@ -1,0 +1,30 @@
+extends layout
+
+mixin ranking(title, ranking, isDriver)
+  div.card.my-3
+    div.card-body
+      h5.card-title= title
+      p.card-text.text-body-secondary 回答数: #{ranking.total}件
+      each row, rank in ranking.rows
+        div.d-flex.justify-content-between
+          span
+            if ranking.total > 0 && rank === 0
+              i.bi-trophy-fill.text-warning.me-1
+            | #{rank + 1}位　
+            if isDriver
+              span.car-number(style=`background: ${row.color}`) #{row.number}
+            else
+              span.team-mark(style=`background: ${row.color}`)
+            | #{row.name}
+          span.text-nowrap.ms-2 #{row.count}票（#{row.percent}%）
+        div.progress.mb-3
+          div.progress-bar(style=`width: ${row.percent}%; background: ${row.color}`)
+
+block content
+  +ranking('推しチームランキング', teamRanking, false)
+  +ranking('推しドライバーランキング', driverRanking, true)
+  p.text-body-secondary.small ※ 投票数はサーバのメモリに保存しているため、サーバが再起動するとリセットされます。
+  if voted
+    a(href="/") トップへ戻る
+  else
+    a.btn.btn-danger(href="/") 投票する
